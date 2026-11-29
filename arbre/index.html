@@ -192,6 +192,9 @@ a:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
 .sceau text { font-family: var(--mono); font-weight: 700; font-size: 28px; fill: var(--menthe); }
 .sceau .sceau-logo { color: var(--menthe); }
 .pied { --tx: -50%; left: 50%; top: auto; bottom: 2.4vh; width: max-content; max-width: 92vw; display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 2rem; padding: .45rem 1rem; border-radius: 12px; background: var(--verre); -webkit-backdrop-filter: var(--verre-flou); backdrop-filter: var(--verre-flou); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); font-family: var(--mono); font-size: .76rem; color: var(--clair-doux); text-align: center; }
+.pied-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 2rem; }
+.pied a { color: inherit; text-decoration: none; }
+.pied a:hover { color: var(--clair); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Ordinateur : les six étapes du déroulé en frise au bas de l'écran, chacune sous son rameau.
    Dans le film, les six rameaux occupent toute la largeur de la branche : une colonne à droite cacherait le sixième. ---------- */
@@ -452,7 +455,7 @@ a:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
         <svg class="sceau-logo" x="68" y="90" width="104" height="63" viewBox="0 0 393 237"><use href="#mp"/></svg>
       </svg>
     </div>
-    <p class="bloc pied" data-u=".992,9"><span>Marine Perinel, Communication RSE &amp; Stratégie d’impact</span><span>Sans cookie ni traceur.</span></p>
+    <p class="bloc pied" data-u=".992,9"><span>Marine Perinel, Communication RSE &amp; Stratégie d’impact</span><span class="pied-liens"><a href="../mentions-legales/">Mentions légales</a><a href="https://www.lucasmassoni.com">Site réalisé par Lucas Massoni</a></span></p>
 
   </main>
 </div>
