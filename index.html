@@ -169,12 +169,12 @@ h1 { font-family: var(--mono); font-weight: 700; font-size: clamp(2rem, .8rem + 
    la couleur vient de la charte (vert sur rose, rose sur vert). */
 .gravure { --img: linear-gradient(transparent, transparent); display: block; background: currentColor; -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat; aspect-ratio: var(--ratio, 1); }
 
-/* Le tuteur : le piquet qui tient la jeune pousse, à côté de « Vous êtes au bon endroit » */
-.offre-corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 40px 72px; align-items: end; }
-.tuteur { --ratio: 715 / 1100; width: 100%; color: var(--vert); transform-origin: 50% 72%; }
-/* Il pousse depuis la terre : racines, tige, puis feuilles */
-.anime .tuteur { clip-path: inset(100% 0 0 0); transition: clip-path 2.4s cubic-bezier(.5, 0, .2, 1); }
-.anime .tuteur-cadre.vu .tuteur { clip-path: inset(0 0 0 0); }
+/* La plante en fleur, à côté de « Vous êtes au bon endroit » : là où mène l'accompagnement */
+.offre-corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); gap: 40px 72px; align-items: end; }
+.fleur { --ratio: 493 / 905; width: 100%; color: var(--vert); transform-origin: 50% 72%; }
+/* Elle pousse depuis la terre : la butte, la tige, puis les fleurs */
+.anime .fleur { clip-path: inset(100% 0 0 0); transition: clip-path 2.4s cubic-bezier(.5, 0, .2, 1); }
+.anime .fleur-cadre.vu .fleur { clip-path: inset(0 0 0 0); }
 
 /* La feuille de route, dans « Ma promesse » */
 .promesse-corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px 72px; align-items: center; }
@@ -353,7 +353,7 @@ html:not(.anime) .frise-cadre::after { display: none; }
   .deroule .frise-cadre { margin-top: clamp(36px, 5vw, 64px); }
   .frise li, .frise li + li { padding-right: 80px; }
   .pousse, .frise li + li .pousse { left: auto; right: 0; bottom: auto; top: 12px; height: 64px; }
-  .offre-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: 32px 40px; }
+  .offre-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 210px); gap: 32px 40px; }
   .promesse-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px 40px; }
   .approche { --carte: min(78vw, 640px); }
 }
@@ -387,9 +387,9 @@ html:not(.anime) .frise-cadre::after { display: none; }
   .frise li, .frise li + li { display: block; padding: 16px 0 18px 24px; }
   /* Sur téléphone la pousse flotte à droite : le texte l'habille au lieu de rétrécir */
   .pousse, .frise li + li .pousse { position: static; float: right; height: 50px; margin: 0 0 6px 14px; }
-  /* Le tuteur passe sous le texte, la feuille au-dessus du sien */
+  /* La plante passe sous le texte, la feuille au-dessus du sien */
   .offre-corps, .promesse-corps { grid-template-columns: minmax(0, 1fr); }
-  .tuteur-cadre { width: min(62%, 230px); margin: 8px auto 0; }
+  .fleur-cadre { width: min(52%, 196px); margin: 8px auto 0; }
   .feuille-cadre { order: -1; width: min(58%, 220px); }
   /* Pour qui : la gravure au-dessus de chaque titre */
   .registre > div { padding: 104px 0 22px; }
@@ -465,8 +465,8 @@ html:not(.anime) .frise-cadre::after { display: none; }
       <p class="reponse">Vous êtes au bon endroit.</p>
       <p class="grand">Un accompagnement stratégique, opérationnel et pédagogique sur mesure pour les dirigeants et leurs alternants, accessible à tout moment de l’année.</p>
     </div>
-    <!-- Le tuteur : le piquet qui tient la jeune pousse droite le temps qu'elle prenne racine -->
-    <div class="tuteur-cadre" aria-hidden="true"><span class="gravure tuteur" data-img="img/tuteur.webp"></span></div>
+    <!-- La plante en fleur : l'alternance qui porte ses fruits (la même que la dernière étape du déroulé) -->
+    <div class="fleur-cadre" aria-hidden="true"><span class="gravure fleur" data-img="img/fleur.webp"></span></div>
   </div>
 </section>
 
@@ -1094,22 +1094,22 @@ const INFOS = {
   }), { rootMargin: '900px 0px' });
   $$('.gravure[data-img]').forEach(el => approche.observe(el));
 
-  const tuteurCadre = $('.tuteur-cadre'), tuteur = $('.tuteur');
+  const fleurCadre = $('.fleur-cadre'), fleur = $('.fleur');
   const feuilleCadre = $('.feuille-cadre'), feuille = $('.feuille');
   const pousses = $$('.pousse');
-  // Le tuteur pousse quand il est à moitié à l'écran
+  // La plante pousse quand elle est à moitié à l'écran
   const moitie = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     moitie.disconnect();
-    tuteurCadre.classList.add('vu');
+    fleurCadre.classList.add('vu');
   }, { threshold: .45 });
-  moitie.observe(tuteurCadre);
+  moitie.observe(fleurCadre);
   let penche = 0;
 
   let heroVu = true, finVu = false, offreVu = false, souris = null;
   new IntersectionObserver(([e]) => { heroVu = e.isIntersecting; demander(); }).observe(scene);
   new IntersectionObserver(([e]) => { finVu = e.isIntersecting; demander(); }).observe(parlons);
-  new IntersectionObserver(([e]) => { offreVu = e.isIntersecting; demander(); }).observe(tuteurCadre);
+  new IntersectionObserver(([e]) => { offreVu = e.isIntersecting; demander(); }).observe(fleurCadre);
 
   let angle = 0, vitesse = .012, vitesseCible = .012;
   if (fin && mouvement) {
@@ -1140,7 +1140,7 @@ const INFOS = {
     const rFrise = frise.getBoundingClientRect();
     const hautDeroule = epingle ? deroule.getBoundingClientRect().top : 0;
     const hautApproche = epApp ? secApp.getBoundingClientRect().top : 0;
-    const rTuteur = offreVu ? tuteurCadre.getBoundingClientRect() : null;
+    const rFleur = offreVu ? fleurCadre.getBoundingClientRect() : null;
     const rFeuille = feuilleCadre.getBoundingClientRect();
     const rLettres = finVu && souris ? lettresFin.map(l => l.o.getBoundingClientRect()) : null;
     const docH = document.documentElement.scrollHeight;
@@ -1203,16 +1203,16 @@ const INFOS = {
       if (feuille._v !== v) { feuille._v = v; feuille.style.setProperty('--tourne', v); }
     }
 
-    // Le tuteur plie un peu au passage de la souris, comme sous le vent, et s'écarte d'elle
-    if (rTuteur && mouvement) {
+    // La plante plie un peu au passage de la souris, comme sous le vent, et s'écarte d'elle
+    if (rFleur && mouvement) {
       let cible = Math.sin(ts * .0011) * .6;
       if (souris) {
-        const dx = souris.x - (rTuteur.left + rTuteur.width / 2), dy = souris.y - (rTuteur.top + rTuteur.height * .4);
+        const dx = souris.x - (rFleur.left + rFleur.width / 2), dy = souris.y - (rFleur.top + rFleur.height * .4);
         const f = Math.max(0, 1 - Math.hypot(dx, dy) / 460);
         cible += Math.sign(dx) * f * f * 7;
       }
       penche += (cible - penche) * .06;
-      tuteur.style.transform = `skewX(${penche.toFixed(2)}deg)`;
+      fleur.style.transform = `skewX(${penche.toFixed(2)}deg)`;
     }
 
     // Le bandeau du haut et l'avancée de lecture
