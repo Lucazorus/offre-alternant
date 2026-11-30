@@ -120,41 +120,19 @@ h1 { font-family: var(--mono); font-weight: 700; font-size: clamp(2rem, .8rem + 
 .registre dt { font-family: var(--mono); font-weight: 700; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--vert); }
 .registre dd { margin: 0; font-size: clamp(1.08rem, 1rem + .3vw, 1.25rem); max-width: 46ch; }
 
-/* ========== Approche : trois cartes qui arrivent de la droite ==========
-   La rubrique se fige au milieu de l'écran et le défilement fait glisser les cartes,
-   la suivante dépasse déjà au bord. Sans animation, ou si l'écran est trop bas,
-   les cartes se font glisser au doigt. */
-.approche { --carte: min(64vw, 860px); --bord: max(var(--marge), calc((100vw - var(--max)) / 2 + var(--marge))); border-top: 1px solid var(--filet); }
-.piste-cadre { margin-top: clamp(32px, 4vw, 56px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bord); scrollbar-width: none; }
-.piste-cadre::-webkit-scrollbar { display: none; }
-.piste { list-style: none; margin: 0; padding: 0 var(--bord); display: flex; gap: clamp(16px, 2vw, 28px); width: max-content; }
-.carte { flex: none; width: var(--carte); scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px clamp(24px, 3vw, 48px); align-items: end; min-height: min(50vh, 480px); padding: clamp(24px, 3vw, 44px); border-radius: 28px; background: var(--rose); color: var(--encre); }
-.carte:nth-child(2) { background: var(--vert); color: var(--blanc); }
-.carte:nth-child(3) { background: var(--vert-fonce); color: var(--blanc); }
-.carte-img { width: 100%; height: clamp(170px, 38vh, 360px); -webkit-mask-position: center bottom; mask-position: center bottom; color: var(--vert); }
-.carte:nth-child(n+2) .carte-img { color: var(--rose); }
-.carte .quand { font-family: var(--mono); font-weight: 700; font-size: .8rem; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--vert-fonce); }
-.carte:nth-child(n+2) .quand { color: var(--rose); }
-.carte h3 { margin-top: 12px; font-weight: 700; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.4rem); line-height: 1.06; letter-spacing: -0.015em; }
-.carte-texte p:last-child { margin-top: 14px; font-size: 1.05rem; line-height: 1.5; }
-/* La jauge, comme celle du déroulé : elle avance avec les cartes */
-.approche-jauge { position: relative; height: 3px; margin-top: clamp(24px, 3vw, 36px); background: var(--filet); border-radius: 2px; }
-.approche-jauge::before { content: ""; position: absolute; left: 0; top: -1px; height: 5px; width: calc(var(--avance, 0) * 100%); background: var(--vert); border-radius: 3px; }
-.approche-jauge::after { content: ""; position: absolute; top: 1.5px; left: calc(var(--avance, 0) * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--rose); border: 4px solid var(--vert); }
-.approche-espace, .approche-jauge { display: none; }
-.approche.epingle .approche-colle { position: sticky; }
-.approche.epingle .approche-espace { display: block; height: 160vh; }
-.approche.epingle .approche-jauge { display: block; }
-.approche.epingle .piste-cadre { overflow: hidden; scroll-snap-type: none; }
-.approche.epingle .piste { will-change: transform; }
+/* ========== Approche ========== */
+.approche { border-top: 1px solid var(--filet); }
+.temps { list-style: none; padding: 0; margin: clamp(36px, 5vw, 64px) 0 0; }
+.temps li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 64px; padding: 30px 0 34px; border-top: 3px solid var(--encre); }
+.temps h3 { font-weight: 700; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); line-height: 1.08; letter-spacing: -0.01em; }
+.temps .quand { display: block; width: fit-content; transform-origin: left center; margin-bottom: 14px; padding: 5px 10px; border-radius: 8px; background: var(--rose); font-family: var(--mono); font-weight: 700; font-size: .78rem; line-height: 1.3; letter-spacing: .03em; text-transform: uppercase; }
+.temps p { font-size: 1.08rem; max-width: 52ch; }
 
 /* ========== Ce que vous recevez ========== */
 .recevez { background: var(--rose); }
 .livrables { list-style: none; padding: 0; margin: clamp(36px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
-.livrables li { border-top: 3px solid var(--encre); padding: 22px clamp(118px, 12.5vw, 176px) 36px 0; }
+.livrables li { border-top: 3px solid var(--encre); padding: 22px 0 36px; }
 .livrables h3 { font-weight: 700; font-size: clamp(1.3rem, 1rem + .8vw, 1.7rem); line-height: 1.14; margin-bottom: 8px; }
-/* Une gravure par livrable, à droite, comme les planches d'un catalogue de graines */
-.livrables .vignette { position: absolute; right: 0; top: 26px; width: clamp(92px, 10vw, 146px); aspect-ratio: 1; -webkit-mask-position: center bottom; mask-position: center bottom; color: var(--vert); transform-origin: 50% 100%; transition: color .3s, transform .5s cubic-bezier(.2, .8, .2, 1); }
 
 /* ========== Le déroulé ========== */
 .frise-cadre { position: relative; margin-top: clamp(36px, 5vw, 64px); }
@@ -281,16 +259,16 @@ h1 { font-family: var(--mono); font-weight: 700; font-size: clamp(2rem, .8rem + 
 .anime .constat-cadre.vu .constat-pousse { transform: none; }
 
 /* Les filets se tracent de gauche à droite */
-.registre > div, .livrables li, .raisons li, .fbloc { position: relative; }
+.registre > div, .temps li, .livrables li, .raisons li, .fbloc { position: relative; }
 .trait { border-top-color: transparent !important; }
 .trait::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 3px; background: var(--couleur-trait, var(--encre)); transform-origin: left; }
 .fbloc { --couleur-trait: var(--rose); }
 .anime .trait::before { transform: scaleX(0); transition: transform 1s cubic-bezier(.7, 0, .2, 1) var(--retard, 0s); }
 .anime .trait.vu::before { transform: scaleX(1); }
 
-/* Chaque carte de l'approche : sa gravure sort de terre quand la carte arrive */
-.anime .carte-img { clip-path: inset(100% 0 0 0); transition: clip-path 1.6s cubic-bezier(.5, 0, .2, 1) .15s; }
-.anime .carte.vu .carte-img { clip-path: inset(0 0 0 0); }
+/* Les étiquettes de temps sautent en place */
+.anime .temps .quand { transform: scale(.3); opacity: 0; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1) .5s, opacity .2s .5s; }
+.anime .temps li.vu .quand { transform: none; opacity: 1; }
 
 /* Survols */
 .registre > div { isolation: isolate; }
@@ -307,7 +285,6 @@ h1 { font-family: var(--mono); font-weight: 700; font-size: clamp(2rem, .8rem + 
   .registre > div:hover dt { transform: translateX(14px); color: var(--vert-fonce); }
   .livrables li:hover::after { opacity: 1; transform: none; }
   .livrables li:hover h3 { transform: translateX(6px); }
-  .livrables li:hover .vignette { color: var(--vert-fonce); transform: scale(1.08); }
   .raisons li:hover .qui { background-size: 100% 100%; }
 }
 
@@ -355,7 +332,6 @@ html:not(.anime) .frise-cadre::after { display: none; }
   .pousse, .frise li + li .pousse { left: auto; right: 0; bottom: auto; top: 12px; height: 64px; }
   .offre-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 210px); gap: 32px 40px; }
   .promesse-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px 40px; }
-  .approche { --carte: min(78vw, 640px); }
 }
 
 /* Téléphone */
@@ -369,21 +345,13 @@ html:not(.anime) .frise-cadre::after { display: none; }
   .scene-texte { align-self: start; }
   .accroche { margin-top: 12px; }
   .scene-texte .btn { margin-top: 18px; padding: 14px 18px; font-size: .92rem; }
-  .deux, .registre > div { grid-template-columns: minmax(0, 1fr); }
+  .deux, .registre > div, .temps li { grid-template-columns: minmax(0, 1fr); }
   .registre > div { padding: 22px 0; }
   .livrables, .questions { grid-template-columns: minmax(0, 1fr); }
-  /* Sur téléphone, la gravure du livrable flotte à droite et le texte l'habille */
-  .livrables li { display: flow-root; padding: 22px 0 26px; }
-  .livrables .vignette { position: static; float: right; width: 78px; margin: 4px 0 8px 14px; }
+  .livrables li { padding-bottom: 26px; }
   /* Le constat : la pousse à droite du titre */
   .constat-gauche { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
   .constat-cadre { flex: none; width: min(40%, 150px); }
-  /* Les cartes de l'approche : la gravure flotte à droite, le texte l'habille */
-  .approche { --carte: 84vw; }
-  .carte { display: block; min-height: 0; padding: 22px 20px 24px; border-radius: 22px; }
-  .carte-img { float: right; width: 96px; height: 112px; margin: 0 0 10px 14px; }
-  .carte h3 { font-size: 1.45rem; }
-  .carte-texte p:last-child { font-size: 1rem; }
   .frise li, .frise li + li { display: block; padding: 16px 0 18px 24px; }
   /* Sur téléphone la pousse flotte à droite : le texte l'habille au lieu de rétrécir */
   .pousse, .frise li + li .pousse { position: static; float: right; height: 50px; margin: 0 0 6px 14px; }
@@ -522,56 +490,35 @@ html:not(.anime) .frise-cadre::after { display: none; }
 </section>
 
 <section class="bloc approche" id="approche">
-  <div class="approche-colle">
-    <div class="conteneur">
-      <h2 class="titre">Mon approche en 3&nbsp;temps</h2>
-    </div>
-    <!-- Le terrain, la pousse, puis la ligne tracée au cordeau -->
-    <div class="piste-cadre">
-      <ol class="piste">
-        <li class="carte">
-          <span class="gravure carte-img" data-img="img/approche-1.webp" aria-hidden="true"></span>
-          <div class="carte-texte">
-            <p class="quand">Au démarrage</p>
-            <h3>Comprendre l’entreprise</h3>
-            <p>Un entretien avec le dirigeant pour cerner l’activité, les objectifs, les cibles, les canaux déjà utilisés, les moyens disponibles et les problématiques de communication.</p>
-          </div>
-        </li>
-        <li class="carte">
-          <span class="gravure carte-img" data-img="img/approche-2.webp" aria-hidden="true"></span>
-          <div class="carte-texte">
-            <p class="quand">Au démarrage</p>
-            <h3>Comprendre l’alternant</h3>
-            <p>Un entretien avec l’alternant pour identifier ses savoir-faire, ses points forts, ses besoins de montée en compétences et ses envies. Nous faisons aussi le point sur ce qui a déjà été réalisé depuis son arrivée.</p>
-          </div>
-        </li>
-        <li class="carte">
-          <span class="gravure carte-img" data-img="img/approche-3.webp" aria-hidden="true"></span>
-          <div class="carte-texte">
-            <p class="quand">Fin du premier mois</p>
-            <h3>Construire la feuille de route</h3>
-            <p>Un plan d’action jusqu’à la fin de l’alternance (jusqu’à 12&nbsp;mois), découpé par trimestre, qui précise quoi faire, dans quel ordre, avec quels indicateurs, et ce que l’alternant peut mener seul ou doit faire valider.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-    <div class="conteneur"><div class="approche-jauge" aria-hidden="true"></div></div>
+  <div class="conteneur">
+    <h2 class="titre">Mon approche en 3&nbsp;temps</h2>
+    <ol class="temps">
+      <li>
+        <h3><span class="quand">Au démarrage</span>Comprendre l’entreprise</h3>
+        <p>Un entretien avec le dirigeant pour cerner l’activité, les objectifs, les cibles, les canaux déjà utilisés, les moyens disponibles et les problématiques de communication.</p>
+      </li>
+      <li>
+        <h3><span class="quand">Au démarrage</span>Comprendre l’alternant</h3>
+        <p>Un entretien avec l’alternant pour identifier ses savoir-faire, ses points forts, ses besoins de montée en compétences et ses envies. Nous faisons aussi le point sur ce qui a déjà été réalisé depuis son arrivée.</p>
+      </li>
+      <li>
+        <h3><span class="quand">Fin du premier mois</span>Construire la feuille de route</h3>
+        <p>Un plan d’action jusqu’à la fin de l’alternance (jusqu’à 12&nbsp;mois), découpé par trimestre, qui précise quoi faire, dans quel ordre, avec quels indicateurs, et ce que l’alternant peut mener seul ou doit faire valider.</p>
+      </li>
+    </ol>
   </div>
-  <div class="approche-espace" aria-hidden="true"></div>
 </section>
 
 <section class="bloc recevez deploie" id="livrables">
   <div class="conteneur">
     <h2 class="titre">Ce que vous recevez</h2>
     <ul class="livrables">
-      <!-- L'herbier d'une page, le carré potager en quatre trimestres, la couronne des saisons,
-           l'arrosoir et le sécateur, le tournesol qui suit le soleil, le sachet de graines -->
-      <li><span class="gravure vignette" data-img="img/livrable-1.webp" aria-hidden="true"></span><h3>Une synthèse de diagnostic</h3><p>D’une page&nbsp;: objectifs, cibles, enjeux, ressources.</p></li>
-      <li><span class="gravure vignette" data-img="img/livrable-2.webp" aria-hidden="true"></span><h3>Un plan d’action jusqu’à la fin de l’alternance</h3><p>Priorités par trimestre, actions concrètes, indicateurs de réussite.</p></li>
-      <li><span class="gravure vignette" data-img="img/livrable-3.webp" aria-hidden="true"></span><h3>Un calendrier</h3><p>Les temps forts de communication de l’année.</p></li>
-      <li><span class="gravure vignette" data-img="img/livrable-4.webp" aria-hidden="true"></span><h3>Une répartition des rôles</h3><p>Ce que l’alternant fait en autonomie, ce qui passe par la validation du dirigeant.</p></li>
-      <li><span class="gravure vignette" data-img="img/livrable-5.webp" aria-hidden="true"></span><h3>Des points de suivi</h3><p>Pour ajuster le cap.</p></li>
-      <li><span class="gravure vignette" data-img="img/livrable-6.webp" aria-hidden="true"></span><h3>Un support par mail</h3><p>Pour débloquer les situations au quotidien.</p></li>
+      <li><h3>Une synthèse de diagnostic</h3><p>D’une page&nbsp;: objectifs, cibles, enjeux, ressources.</p></li>
+      <li><h3>Un plan d’action jusqu’à la fin de l’alternance</h3><p>Priorités par trimestre, actions concrètes, indicateurs de réussite.</p></li>
+      <li><h3>Un calendrier</h3><p>Les temps forts de communication de l’année.</p></li>
+      <li><h3>Une répartition des rôles</h3><p>Ce que l’alternant fait en autonomie, ce qui passe par la validation du dirigeant.</p></li>
+      <li><h3>Des points de suivi</h3><p>Pour ajuster le cap.</p></li>
+      <li><h3>Un support par mail</h3><p>Pour débloquer les situations au quotidien.</p></li>
     </ul>
   </div>
 </section>
@@ -838,7 +785,7 @@ const INFOS = {
 
   /* ---------- Mise en place ---------- */
   // Filets tracés (avec ou sans animation, le filet passe par un pseudo-élément)
-  $$('.registre > div, .livrables li, .raisons li, .fbloc').forEach(el => {
+  $$('.registre > div, .temps li, .livrables li, .raisons li, .fbloc').forEach(el => {
     el.classList.add('trait');
     el.style.setProperty('--retard', ([...el.parentNode.children].indexOf(el) % 6) * .09 + 's');
     if (mouvement) quandVu(el);
@@ -885,7 +832,6 @@ const INFOS = {
 
     quandVu($('.symptomes'));
     quandVu($('.constat-cadre'));
-    quandVu($('.carte'));
     quandVu(tableau);
 
     // Les grandes phrases s'éclairent mot à mot au fil de la lecture
@@ -1051,12 +997,6 @@ const INFOS = {
   sonde.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
   document.body.appendChild(sonde);
 
-  // L'approche se fige au milieu de l'écran pendant que ses trois cartes passent de droite à gauche
-  // (si elle tient en entier dans l'écran ; sinon les cartes se font glisser au doigt)
-  const secApp = $('#approche'), colleApp = $('.approche-colle'), espaceApp = $('.approche-espace');
-  const pisteCadre = $('.piste-cadre'), piste = $('.piste'), cartes = $$('.carte'), jaugeApp = $('.approche-jauge');
-  let epApp = false, hautApp = 0, courseApp = 1, padHautApp = 0, arrets = [0], posApp = -1;
-
   function mesurer() {
     mesurerMur();
     hautColle = entete.offsetHeight + 24;
@@ -1068,21 +1008,6 @@ const INFOS = {
     padHaut = parseFloat(getComputedStyle(deroule).paddingTop) || 0;
     etapes.forEach(li => { li._haut = li.offsetTop + 14; li._h = li.offsetHeight; });
     frise._p = -1;
-
-    const bandeau = entete.offsetHeight;
-    piste.style.transform = '';
-    secApp.classList.add('epingle');  // mesuré avec sa jauge
-    const hApp = colleApp.offsetHeight;
-    epApp = mouvement && hApp + bandeau + 40 <= sonde.offsetHeight;
-    secApp.classList.toggle('epingle', epApp);
-    hautApp = bandeau + Math.max(20, (sonde.offsetHeight - bandeau - hApp) / 2);
-    colleApp.style.top = epApp ? hautApp + 'px' : '';
-    courseApp = Math.max(1, espaceApp.offsetHeight);
-    padHautApp = parseFloat(getComputedStyle(secApp).paddingTop) || 0;
-    const c0 = cartes[0].offsetLeft, maxi = Math.max(0, piste.offsetWidth - pisteCadre.clientWidth);
-    arrets = cartes.map(c => Math.min(c.offsetLeft - c0, maxi));
-    if (!epApp) cartes.forEach(c => c.classList.add('vu'));
-    posApp = -1;
   }
 
   /* ---------- Les gravures ---------- */
@@ -1139,7 +1064,6 @@ const INFOS = {
     const hautsMots = blocsMots.map(b => b.el.getBoundingClientRect().top);
     const rFrise = frise.getBoundingClientRect();
     const hautDeroule = epingle ? deroule.getBoundingClientRect().top : 0;
-    const hautApproche = epApp ? secApp.getBoundingClientRect().top : 0;
     const rFleur = offreVu ? fleurCadre.getBoundingClientRect() : null;
     const rFeuille = feuilleCadre.getBoundingClientRect();
     const rLettres = finVu && souris ? lettresFin.map(l => l.o.getBoundingClientRect()) : null;
@@ -1181,19 +1105,6 @@ const INFOS = {
         const g = !mouvement ? 1 : vertical ? borne((pf * rFrise.height - li._haut + 10) / (li._h * .7)) : borne((pf * etapes.length - j) / .75);
         if (el._g !== g) { el._g = g; el.style.setProperty('--g', g.toFixed(3)); }
       });
-    }
-
-    // L'approche : les cartes glissent vers la gauche, avec un temps d'arrêt sur chacune
-    if (epApp) {
-      const p = borne((hautApp - hautApproche - padHautApp) / courseApp);
-      if (p !== posApp) {
-        posApp = p;
-        const n = arrets.length - 1, q = p * n, j = Math.min(n - 1, Math.floor(q));
-        const e = adoucir(borne((q - j - .2) / .6)), x = arrets[j] + (arrets[j + 1] - arrets[j]) * e;
-        piste.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
-        jaugeApp.style.setProperty('--avance', ((j + e) / n).toFixed(4));
-        if (p > 0) cartes.forEach((c, k) => { if (k && j + e > k - .4) c.classList.add('vu'); });
-      }
     }
 
     // La feuille de route tourne doucement au fil du défilement
